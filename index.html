@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Fruits Fake - Phiên Bản Thần Mặt Trời Nika</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; user-select: none; }
+        body { background: #070b19; color: white; margin: 0; padding: 0; text-align: center; }
+        
+        header { background: linear-gradient(135deg, #0f172a, #1e1b4b); padding: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        header h1 { margin: 0; font-size: 24px; color: #38bdf8; }
+        
+        .stat-container { display: flex; justify-content: space-around; background: #111827; padding: 10px; margin: 10px auto; max-width: 500px; border-radius: 8px; border: 1px solid #1f2937; }
+        .stat-box { font-size: 16px; font-weight: bold; }
+        .stat-box span { color: #facc15; }
+
+        .game-area { max-width: 500px; margin: 20px auto; padding: 0 15px; }
+        
+        /* Nút Click cày Beli và Level */
+        .click-btn { width: 100%; background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; padding: 20px; font-size: 18px; font-weight: bold; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3); transition: 0.1s; }
+        .click-btn:active { transform: scale(0.98); }
+
+        /* Khu vực Gacha Trái Ác Quỷ */
+        .gacha-card { background: #1e293b; border-radius: 12px; padding: 20px; margin-top: 25px; border: 1px solid #334155; }
+        .gacha-btn { background: linear-gradient(135deg, #eab308, #ca8a04); color: #000; border: none; padding: 12px 30px; font-size: 16px; font-weight: bold; border-radius: 25px; cursor: pointer; margin-top: 10px; box-shadow: 0 0 10px rgba(234, 179, 8, 0.3); }
+        .gacha-btn:disabled { background: #4b5563; color: #9ca3af; cursor: not-allowed; box-shadow: none; }
+
+        .result-box { margin-top: 15px; font-size: 18px; font-weight: bold; min-height: 60px; }
+        .fruit-epic { color: #c084fc; } /* Màu Tím cho trái Epic */
+        .fruit-mythical { color: #f43f5e; } /* Màu Đỏ cho trái Mythical thường */
+        
+        /* Hiệu ứng chớp nháy đổi màu thần thánh cho Trái Nika Thần Mặt Trời */
+        .fruit-nika { 
+            animation: nikaGlow 0.6s linear infinite alternate; 
+            font-size: 24px; 
+            font-weight: 900; 
+            display: inline-block;
+            margin-top: 5px;
+        }
+        
+        @keyframes nikaGlow { 
+            0% { color: #ffffff; text-shadow: 0 0 10px #fff, 0 0 20px #facc15; } 
+            50% { color: #facc15; text-shadow: 0 0 15px #facc15, 0 0 30px #eab308; }
+            100% { color: #ffedd5; text-shadow: 0 0 10px #fff, 0 0 20px #f97316; } 
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚔️ BLOX FRUITS FAKE: NIKA UPDATE ⚔️</h1>
+</header>
+
+<div class="stat-container">
+    <div class="stat-box">Level: <span id="level">1</span></div>
+    <div class="stat-box">Exp: <span id="exp">0</span>/<span id="nextExp">10</span></div>
+    <div class="stat-box">Beli: <span id="beli">0</span>$</div>
+</div>
+
+<div class="game-area">
+    <!-- Nút bấm đánh quái luyện cấp -->
+    <button class="click-btn" onclick="hitMonster()">👊 ĐÁNH QUÁI LUYỆN CẤP (+1 Exp, +2 Beli)</button>
+
+    <!-- Khu vực Gacha -->
+    <div class="gacha-card">
+        <h3>🔮 ĐẠI LÝ TRÁI ÁC QUỶ ZIO 🔮</h3>
+        <p style="font-size:14px; color:#94a3b8; margin: 0;">Chi phí: <span style="color:#10b981; font-weight:bold;">50 Beli</span> / lượt quay</p>
+        <p style="font-size:12px; color:#facc15; font-weight: bold;">🌟 Tỷ lệ săn Trái Nika siêu cấp: Đúng 10% 🌟</p>
+        <button id="gachaBtn" class="gacha-btn" onclick="rollFruit()">QUAY TRÁI ÁC QUỶ</button>
+        
+        <div id="gachaResult" class="result-box">Hãy tích lũy đủ 50 Beli để quay trái ác quỷ!</div>
+    </div>
+</div>
+
+<script>
+    let level = 1;
+    let exp = 0;
+    let nextExp = 10;
+    let beli = 0;
+
+    function updateUI() {
+        document.getElementById('level').innerText = level;
+        document.getElementById('exp').innerText = exp;
+        document.getElementById('nextExp').innerText = nextExp;
+        document.getElementById('beli').innerText = beli;
+        
+        const btn = document.getElementById('gachaBtn');
+        if (beli >= 50) {
+            btn.disabled = false;
+        } else {
+            btn.disabled = true;
+        }
+    }
+
+    function hitMonster() {
+        exp += 1;
+        beli += 2;
+
+        if (exp >= nextExp) {
+            exp = 0;
+            level += 1;
+            nextExp = Math.floor(nextExp * 1.5);
+            alert(`🎉 CHÚC MỪNG! Bạn đã thăng tiến lên Cấp ${level}!`);
+        }
+        updateUI();
+    }
+
+    function rollFruit() {
+        if (beli < 50) return;
+        
+        beli -= 50;
+        updateUI();
+        
+        const resultDiv = document.getElementById('gachaResult');
+        resultDiv.innerHTML = "🌀 Đang kết tinh trái ác quỷ ngẫu nhiên...";
+
+        setTimeout(() => {
+            const rate = Math.floor(Math.random() * 100) + 1;
+
+            // Đúng 10% cơ hội trúng Trái Nika Thần Mặt Trời
+            if (rate <= 10) {
+                resultDiv.innerHTML = `✨ ĐẠI PHÚC KHÍ!!! MYTHICAL SUPREME ✨<br><span class="fruit-nika">☀️ TRÁI THẦN MẶT TRỜI NIKA (GEAR 5) ☀️</span>`;
+                return;
+            }
+
+            // Danh sách các trái ác quỷ đặc trưng khác
+            const fruits = [
+                { name: "Trái Lửa (Flame)", type: "epic" },
+                { name: "Trái Băng (Ice)", type: "epic" },
+                { name: "Trái Sấm Sét (Rumble)", type: "mythical" },
+                { name: "Trái Ánh Sáng (Light)", type: "mythical" },
+                { name: "Trái Phật Tổ (Buddha)", type: "mythical" },
+                { name: "Trái Bột (Dough)", type: "mythical" },
+                { name: "Trái Rồng (Dragon)", type: "mythical" },
+                { name: "Trái Báo Đốm (Leopard)", type: "mythical" },
+                { name: "Trái Độc (Venom)", type: "mythical" }
+            ];
+
+            const randomFruit = fruits[Math.floor(Math.random() * fruits.length)];
+            
+            if (randomFruit.type === "mythical") {
+                resultDiv.innerHTML = `Bạn nhận được:<br><span class="fruit-mythical">✨ Trái ${randomFruit.name} (Mythical) ✨</span>`;
+            } else {
+                resultDiv.innerHTML = `Bạn nhận được:<br><span class="fruit-epic">🔮 Trái ${randomFruit.name} (Epic)</span>`;
+            }
+        }, 350);
+    }
+
+    // Thiết lập trạng thái ban đầu cho giao diện
+    updateUI();
+</script>
+
+</body>
+</html>
